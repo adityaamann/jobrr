@@ -47,8 +47,9 @@ export async function GET(req: NextRequest) {
     limit ${limit} offset ${offset}
   `
 
-  const total = rows.length > 0 ? parseInt((rows[0] as any).total_count) : 0
-  const jobs = rows.map((r: any) => {
+  const rowsArr = rows as any[]
+  const total = rowsArr.length > 0 ? parseInt(rowsArr[0].total_count) : 0
+  const jobs = rowsArr.map((r: any) => {
     const { total_count, ...job } = r
     return job
   })
