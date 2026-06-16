@@ -25,7 +25,7 @@ export async function GET() {
     sql`select * from profiles where id = ${userId}`,
   ])
 
-  const s = stats[0] as any
+  const s = (stats as any[])[0] as any
   const myApps = parseInt(s.my_apps) || 0
   const interviews = parseInt(s.interviews) || 0
 
@@ -37,6 +37,6 @@ export async function GET() {
       interview_rate: myApps > 0 ? Math.round((interviews / myApps) * 100) : 0,
     },
     recent_applications: recentApps,
-    profile: profile[0] ?? null,
+    profile: (profile as any[])[0] ?? null,
   })
 }
