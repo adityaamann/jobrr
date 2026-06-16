@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       end
     returning *
   `
-  return NextResponse.json(rows[0])
+  return NextResponse.json((rows as any[])[0])
 }
 
 export async function PATCH(req: NextRequest) {
@@ -54,7 +54,7 @@ export async function PATCH(req: NextRequest) {
     where id = ${id} and user_id = ${userId}
     returning *
   `
-  return NextResponse.json(rows[0])
+  return NextResponse.json((rows as any[])[0])
 }
 
 export async function DELETE(req: NextRequest) {

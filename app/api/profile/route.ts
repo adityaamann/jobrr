@@ -7,7 +7,7 @@ export async function GET() {
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const rows = await sql`select * from profiles where id = ${userId}`
-  return NextResponse.json(rows[0] ?? null)
+  return NextResponse.json((rows as any[])[0] ?? null)
 }
 
 export async function POST(req: NextRequest) {
